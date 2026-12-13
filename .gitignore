@@ -4,6 +4,11 @@
 .AppleDouble
 .LSOverride
 
+# Private design work and local copies of Party Up data
+/design/
+/party.json
+/Bestiary/
+
 # Xcode local settings
 xcuserdata/
 *.xcuserstate
@@ -12,6 +17,7 @@ xcuserdata/
 
 # Build products, archives and test results
 build/
+/proofs/
 DerivedData/
 *.app
 *.dSYM

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "goblin-warrior",
+    "name": "Goblin Warrior",
+    "kind": "Small Fey (Goblinoid)",
+    "cr8": 2,
+    "ac": 15,
+    "hp": 10,
+    "initiative": 2,
+    "speed": "30 ft.",
+    "abilities": [8, 15, 10, 10, 8, 8],
+    "details": [
+      { "name": "Skills", "text": "Stealth +6" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 9" },
+      { "name": "Languages", "text": "Common, Goblin" },
+      { "name": "Gear", "text": "Leather armor, scimitar, shield, shortbow" },
+      { "name": "Alignment", "text": "Chaotic Neutral" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Scimitar", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) slashing, plus 2 (1d4) slashing if the roll had advantage." },
+      { "name": "Shortbow", "text": "Ranged +4, 80/320 ft. Hit for 5 (1d6 + 2) piercing, plus 2 (1d4) piercing if the roll had advantage." },
+      { "name": "Nimble Escape", "text": "Bonus action. Disengage or Hide." }
+    ],
+    "spells": [],
+    "page": 290
+  },
+  {
+    "id": "priest-acolyte",
+    "name": "Priest Acolyte",
+    "kind": "Medium or Small Humanoid (Cleric)",
+    "cr8": 2,
+    "ac": 13,
+    "hp": 11,
+    "initiative": 0,
+    "speed": "30 ft.",
+    "abilities": [14, 10, 12, 10, 14, 11],
+    "details": [
+      { "name": "Skills", "text": "Medicine +4, Religion +2" },
+      { "name": "Senses", "text": "Passive Perception 12" },
+      { "name": "Languages", "text": "Common" },
+      { "name": "Gear", "text": "Chain shirt, holy symbol, mace" },
+      { "name": "Alignment", "text": "Neutral" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Mace", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) bludgeoning plus 2 (1d4) radiant." },
+      { "name": "Radiant Flame", "text": "Ranged +4, 60 ft. Hit for 7 (2d6) radiant." },
+      { "name": "Spellcasting", "text": "WIS, save DC 12. Cast Light or Thaumaturgy at will." },
+      { "name": "Divine Aid", "text": "Bonus action, 1/day. Cast one of Bless, Healing Word or Sanctuary. All three share that one use." }
+    ],
+    "spells": [
+      { "name": "Healing Word", "text": "Divine Aid · Bonus action · Level 1 · 60 ft. · V · Instant. One creature the acolyte can see regains 2d4 + 2 HP. (p. 139)" },
+      { "name": "Sanctuary", "text": "Divine Aid · Bonus action · Level 1 · 30 ft. · V, S, M (mirror shard) · 1 minute. Ward one creature. A creature targeting it with an attack roll or damaging spell must pass a DC 12 WIS save. On failure, it must pick another target or lose that attack or spell. Areas of effect bypass this ward. It ends if the warded creature makes an attack roll, casts a spell or deals damage. (p. 159)" },
+      { "name": "Bless", "text": "Divine Aid · Bonus action · Level 1 · 30 ft. · V, S, M (holy symbol worth 5+ GP) · Concentration, up to 1 minute. Choose up to three creatures in range. Each adds 1d4 to every attack roll and saving throw for the duration. (p. 113)" },
+      { "name": "Light", "text": "At will · Action · Cantrip · Touch · V, M (firefly or phosphorescent moss) · 1 hour. Choose a Large or smaller object no one else wears or carries. It sheds bright light in a 20 ft. radius and dim light for 20 ft. more, in any color. An opaque cover blocks it. Recasting ends the previous effect. (p. 144)" },
+      { "name": "Thaumaturgy", "text": "At will · Action · Cantrip · 30 ft. · V · Up to 1 minute. For 1 minute, alter your eyes, amplify your voice up to threefold for advantage on CHA (Intimidation) checks, change the flicker, brightness or color of flames, or shake the ground harmlessly. Alternatively, instantly make a sound at a point or fling an unlocked door or window open or shut. Choose one effect per cast. Up to three timed effects can overlap. (p. 169)" }
+    ],
+    "page": 316
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "kind": "Medium Beast",
+    "cr8": 2,
+    "ac": 12,
+    "hp": 11,
+    "initiative": 2,
+    "speed": "40 ft.",
+    "abilities": [14, 15, 12, 3, 12, 6],
+    "details": [
+      { "name": "Skills", "text": "Perception +5, Stealth +4" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 15" },
+      { "name": "Languages", "text": "None" },
+      { "name": "Alignment", "text": "Unaligned" }
+    ],
+    "traits": [
+      { "name": "Pack Tactics", "text": "The wolf has advantage on attacks against a creature if an ally of the wolf is within 5 ft. of that creature and isn’t incapacitated." }
+    ],
+    "actions": [
+      { "name": "Bite", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) piercing. A Medium or smaller creature also falls prone." }
+    ],
+    "spells": [],
+    "page": 364
+  },
+  {
+    "id": "black-bear",
+    "name": "Black Bear",
+    "kind": "Medium Beast",
+    "cr8": 4,
+    "ac": 11,
+    "hp": 19,
+    "initiative": 1,
+    "speed": "30 ft., Climb 30 ft., Swim 30 ft.",
+    "abilities": [15, 12, 14, 2, 12, 7],
+    "details": [
+      { "name": "Skills", "text": "Perception +5" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 15" },
+      { "name": "Languages", "text": "None" },
+      { "name": "Alignment", "text": "Unaligned" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two Rend attacks." },
+      { "name": "Rend", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) slashing." }
+    ],
+    "spells": [],
+    "page": 345
+  },
+  {
+    "id": "scout",
+    "name": "Scout",
+    "kind": "Medium or Small Humanoid",
+    "cr8": 4,
+    "ac": 13,
+    "hp": 16,
+    "initiative": 2,
+    "speed": "30 ft.",
+    "abilities": [11, 14, 12, 11, 13, 11],
+    "details": [
+      { "name": "Skills", "text": "Nature +4, Perception +5, Stealth +6, Survival +5" },
+      { "name": "Senses", "text": "Passive Perception 15" },
+      { "name": "Languages", "text": "Common and one other" },
+      { "name": "Gear", "text": "Leather armor, longbow, shortsword" },
+      { "name": "Alignment", "text": "Neutral" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two attacks in any combination of Shortsword and Longbow." },
+      { "name": "Shortsword", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) piercing." },
+      { "name": "Longbow", "text": "Ranged +4, 150/600 ft. Hit for 6 (1d8 + 2) piercing." }
+    ],
+    "spells": [],
+    "page": 322
+  },
+  {
+    "id": "bugbear-warrior",
+    "name": "Bugbear Warrior",
+    "kind": "Medium Fey (Goblinoid)",
+    "cr8": 8,
+    "ac": 14,
+    "hp": 33,
+    "initiative": 2,
+    "speed": "30 ft.",
+    "abilities": [15, 14, 13, 8, 11, 9],
+    "details": [
+      { "name": "Skills", "text": "Stealth +6, Survival +2" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 10" },
+      { "name": "Languages", "text": "Common, Goblin" },
+      { "name": "Gear", "text": "Hide armor, three light hammers" },
+      { "name": "Alignment", "text": "Chaotic Evil" }
+    ],
+    "traits": [
+      { "name": "Abduct", "text": "Moving a creature the bugbear is grappling costs it no extra movement." }
+    ],
+    "actions": [
+      { "name": "Grab", "text": "Melee +4, reach 10 ft. Hit for 9 (2d6 + 2) bludgeoning. A Medium or smaller creature is also grappled (escape DC 12)." },
+      { "name": "Light Hammer", "text": "Melee +4, reach 10 ft., or ranged +4, 20/60 ft. Roll with advantage against a target grappled by the bugbear. Hit for 9 (3d4 + 2) bludgeoning." }
+    ],
+    "spells": [],
+    "page": 272
+  },
+  {
+    "id": "dire-wolf",
+    "name": "Dire Wolf",
+    "kind": "Large Beast",
+    "cr8": 8,
+    "ac": 14,
+    "hp": 22,
+    "initiative": 2,
+    "speed": "50 ft.",
+    "abilities": [17, 15, 15, 3, 12, 7],
+    "details": [
+      { "name": "Skills", "text": "Perception +5, Stealth +4" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 15" },
+      { "name": "Languages", "text": "None" },
+      { "name": "Alignment", "text": "Unaligned" }
+    ],
+    "traits": [
+      { "name": "Pack Tactics", "text": "The wolf has advantage on attacks against a creature if an ally of the wolf is within 5 ft. of that creature and isn’t incapacitated." }
+    ],
+    "actions": [
+      { "name": "Bite", "text": "Melee +5, reach 5 ft. Hit for 8 (1d10 + 3) piercing. A Large or smaller creature also falls prone." }
+    ],
+    "spells": [],
+    "page": 347
+  },
+  {
+    "id": "ghoul",
+    "name": "Ghoul",
+    "kind": "Medium Undead",
+    "cr8": 8,
+    "ac": 12,
+    "hp": 22,
+    "initiative": 2,
+    "speed": "30 ft.",
+    "abilities": [13, 15, 10, 7, 10, 6],
+    "details": [
+      { "name": "Immunities", "text": "Poison damage, Charmed, Exhaustion, Poisoned" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 10" },
+      { "name": "Languages", "text": "Common" },
+      { "name": "Alignment", "text": "Chaotic Evil" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two Bite attacks." },
+      { "name": "Bite", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) piercing plus 3 (1d6) necrotic." },
+      { "name": "Claw", "text": "Melee +4, reach 5 ft. Hit for 4 (1d4 + 2) slashing. Unless Undead or an elf, a creature hit must pass a DC 10 CON save or be paralyzed until the end of its next turn." }
+    ],
+    "spells": [],
+    "page": 288
+  },
+  {
+    "id": "goblin-boss",
+    "name": "Goblin Boss",
+    "kind": "Small Fey (Goblinoid)",
+    "cr8": 8,
+    "ac": 17,
+    "hp": 21,
+    "initiative": 2,
+    "speed": "30 ft.",
+    "abilities": [10, 15, 10, 10, 8, 10],
+    "details": [
+      { "name": "Skills", "text": "Stealth +6" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 9" },
+      { "name": "Languages", "text": "Common, Goblin" },
+      { "name": "Gear", "text": "Chain shirt, scimitar, shield, shortbow" },
+      { "name": "Alignment", "text": "Chaotic Neutral" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two attacks in any combination of Scimitar and Shortbow." },
+      { "name": "Scimitar", "text": "Melee +4, reach 5 ft. Hit for 5 (1d6 + 2) slashing, plus 2 (1d4) slashing if the roll had advantage." },
+      { "name": "Shortbow", "text": "Ranged +4, 80/320 ft. Hit for 5 (1d6 + 2) piercing, plus 2 (1d4) piercing if the roll had advantage." },
+      { "name": "Nimble Escape", "text": "Bonus action. Disengage or Hide." },
+      { "name": "Redirect Attack", "text": "Reaction. When a creature the boss can see makes an attack roll against it, swap places with a Small or Medium ally within 5 ft. of the boss. The attack targets that ally instead." }
+    ],
+    "spells": [],
+    "page": 290
+  },
+  {
+    "id": "gargoyle",
+    "name": "Gargoyle",
+    "kind": "Medium Elemental",
+    "cr8": 16,
+    "ac": 15,
+    "hp": 67,
+    "initiative": 2,
+    "speed": "30 ft., Fly 60 ft.",
+    "abilities": [15, 11, 16, 6, 11, 7],
+    "details": [
+      { "name": "Immunities", "text": "Poison damage, Exhaustion, Petrified, Poisoned" },
+      { "name": "Skills", "text": "Stealth +4" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 10" },
+      { "name": "Languages", "text": "Primordial (Terran)" },
+      { "name": "Alignment", "text": "Chaotic Evil" }
+    ],
+    "traits": [
+      { "name": "Flyby", "text": "Flying out of an enemy’s reach doesn’t provoke an opportunity attack." }
+    ],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two Claw attacks." },
+      { "name": "Claw", "text": "Melee +4, reach 5 ft. Hit for 7 (2d4 + 2) slashing." }
+    ],
+    "spells": [],
+    "page": 286
+  },
+  {
+    "id": "ogre",
+    "name": "Ogre",
+    "kind": "Large Giant",
+    "cr8": 16,
+    "ac": 11,
+    "hp": 68,
+    "initiative": -1,
+    "speed": "40 ft.",
+    "abilities": [19, 8, 16, 5, 7, 7],
+    "details": [
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 8" },
+      { "name": "Languages", "text": "Common, Giant" },
+      { "name": "Gear", "text": "Greatclub, three javelins" },
+      { "name": "Alignment", "text": "Chaotic Evil" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Greatclub", "text": "Melee +6, reach 5 ft. Hit for 13 (2d8 + 4) bludgeoning." },
+      { "name": "Javelin", "text": "Melee +6, reach 5 ft., or ranged +6, 30/120 ft. Hit for 11 (2d6 + 4) piercing." }
+    ],
+    "spells": [],
+    "page": 312
+  },
+  {
+    "id": "priest",
+    "name": "Priest",
+    "kind": "Medium or Small Humanoid (Cleric)",
+    "cr8": 16,
+    "ac": 13,
+    "hp": 38,
+    "initiative": 0,
+    "speed": "30 ft.",
+    "abilities": [16, 10, 12, 13, 16, 13],
+    "details": [
+      { "name": "Skills", "text": "Medicine +7, Perception +5, Religion +5" },
+      { "name": "Senses", "text": "Passive Perception 15" },
+      { "name": "Languages", "text": "Common and one other" },
+      { "name": "Gear", "text": "Chain shirt, holy symbol, mace" },
+      { "name": "Alignment", "text": "Neutral" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two attacks in any combination of Mace and Radiant Flame." },
+      { "name": "Mace", "text": "Melee +5, reach 5 ft. Hit for 6 (1d6 + 3) bludgeoning plus 5 (2d4) radiant." },
+      { "name": "Radiant Flame", "text": "Ranged +5, 60 ft. Hit for 11 (2d10) radiant." },
+      { "name": "Spellcasting", "text": "WIS, save DC 13. Cast Light or Thaumaturgy at will, or Spirit Guardians 1/day." },
+      { "name": "Divine Aid", "text": "Bonus action, 3/day. Cast one of Bless, Dispel Magic, Healing Word or Lesser Restoration. All four share the three uses." }
+    ],
+    "spells": [
+      { "name": "Spirit Guardians", "text": "1/day · Action · Level 3 · Self · V, S, M (prayer scroll) · Concentration, up to 10 minutes. A 15 ft. emanation moves with the priest. Choose exempt creatures when casting. Others inside have half Speed. When the area enters a creature’s space, or a creature enters the area or ends its turn there, it makes a DC 13 WIS save, at most once per turn. It takes 3d8 radiant damage on a failure, half on a success. An evil caster deals necrotic damage instead. (pp. 164–165)" },
+      { "name": "Healing Word", "text": "Divine Aid · Bonus action · Level 1 · 60 ft. · V · Instant. One creature the priest can see regains 2d4 + 3 HP. (p. 139)" },
+      { "name": "Dispel Magic", "text": "Divine Aid · Bonus action · Level 3 · 120 ft. · V, S · Instant. Choose one creature, object or magical effect. End all ongoing spells of level 3 or lower on it. For each higher spell, roll a separate WIS check (1d20 + 3) against DC 10 + spell level. Success ends that spell. (p. 124)" },
+      { "name": "Lesser Restoration", "text": "Divine Aid · Bonus action · Level 2 · Touch · V, S · Instant. End one condition on the touched creature. Choose Blinded, Deafened, Paralyzed or Poisoned. (p. 144)" },
+      { "name": "Bless", "text": "Divine Aid · Bonus action · Level 1 · 30 ft. · V, S, M (holy symbol worth 5+ GP) · Concentration, up to 1 minute. Choose up to three creatures in range. Each adds 1d4 to every attack roll and saving throw for the duration. (p. 113)" },
+      { "name": "Light", "text": "At will · Action · Cantrip · Touch · V, M (firefly or phosphorescent moss) · 1 hour. Choose a Large or smaller object no one else wears or carries. It sheds bright light in a 20 ft. radius and dim light for 20 ft. more, in any color. An opaque cover blocks it. Recasting ends the previous effect. (p. 144)" },
+      { "name": "Thaumaturgy", "text": "At will · Action · Cantrip · 30 ft. · V · Up to 1 minute. For 1 minute, alter your eyes, amplify your voice up to threefold for advantage on CHA (Intimidation) checks, change the flicker, brightness or color of flames, or shake the ground harmlessly. Alternatively, instantly make a sound at a point or fling an unlocked door or window open or shut. Choose one effect per cast. Up to three timed effects can overlap. (p. 169)" }
+    ],
+    "page": 316
+  },
+  {
+    "id": "owlbear",
+    "name": "Owlbear",
+    "kind": "Large Monstrosity",
+    "cr8": 24,
+    "ac": 13,
+    "hp": 59,
+    "initiative": 1,
+    "speed": "40 ft., Climb 40 ft.",
+    "abilities": [20, 12, 17, 3, 12, 7],
+    "details": [
+      { "name": "Skills", "text": "Perception +5" },
+      { "name": "Senses", "text": "Darkvision 60 ft., passive Perception 15" },
+      { "name": "Languages", "text": "None" },
+      { "name": "Alignment", "text": "Unaligned" }
+    ],
+    "traits": [],
+    "actions": [
+      { "name": "Multiattack", "text": "Make two Rend attacks." },
+      { "name": "Rend", "text": "Melee +7, reach 5 ft. Hit for 14 (2d8 + 5) slashing." }
+    ],
+    "spells": [],
+    "page": 313
+  },
+  {
+    "id": "winter-wolf",
+    "name": "Winter Wolf",
+    "kind": "Large Monstrosity",
+    "cr8": 24,
+    "ac": 13,
+    "hp": 75,
+    "initiative": 1,
+    "speed": "50 ft.",
+    "abilities": [18, 13, 14, 7, 12, 8],
+    "details": [
+      { "name": "Immunities", "text": "Cold damage" },
+      { "name": "Skills", "text": "Perception +5, Stealth +5" },
+      { "name": "Senses", "text": "Passive Perception 15" },
+      { "name": "Languages", "text": "Common, Giant" },
+      { "name": "Alignment", "text": "Neutral Evil" }
+    ],
+    "traits": [
+      { "name": "Pack Tactics", "text": "The wolf has advantage on attacks against a creature if an ally of the wolf is within 5 ft. of that creature and isn’t incapacitated." }
+    ],
+    "actions": [
+      { "name": "Bite", "text": "Melee +6, reach 5 ft. Hit for 11 (2d6 + 4) piercing. A Large or smaller creature also falls prone." },
+      { "name": "Cold Breath", "text": "Recharge 5–6. Each creature in a 15 ft. cone makes a DC 12 CON save. Deal 18 (4d8) cold damage on a failure or half on a success. Once spent, roll 1d6 at the start of each of this wolf’s turns. Regain on a 5 or 6, or after a short or long rest." }
+    ],
+    "spells": [],
+    "page": 342
+  }
+]
