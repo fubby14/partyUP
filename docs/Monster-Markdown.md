@@ -28,10 +28,10 @@ Put `---` on its own line at each end of the header. The first one starts the fi
 | `format` | `party-up/1` | Required |
 | `id` | A stable key such as `bell-hound` or `lantern-wood/bell-hound` | Required |
 | `name` | Display name | Required |
-| `cr` | 0 through 200 in steps of ⅛. Use a whole number, decimal or fraction with denominator 2, 4 or 8. Examples include `0`, `1.25`, `"1/2"` and `9/8`. | Required |
+| `cr` | Use `none` for a creature without a challenge rating, or 0 through 200 in steps of ⅛. Use a whole number, decimal or fraction with denominator 2, 4 or 8. Examples include `0`, `1.25`, `"1/2"`, `9/8`, `½`, `1⅛` and `"1 1/8"`. | Required |
 | `hp` | Whole number from 1 through 99999 | Required |
 | `ac` | Whole number from 0 through 99 | Required |
-| `initiative_bonus` | Whole number from −99 through 99. Use `-1` or `+3`, for example. | `0` |
+| `initiative_bonus` | Use `shared` to act on a summoner’s initiative, or a whole number from −99 through 99. Use `-1` or `+3`, for example. | `0` |
 | `kind` | A label such as `Small Fey` | `Creature` |
 | `speed` | Text such as `30 ft., Fly 60 ft.` | `30 ft.` |
 | `abilities` | Six integers from 1 through 30, in STR, DEX, CON, INT, WIS, CHA order | `[10, 10, 10, 10, 10, 10]` |
@@ -49,7 +49,15 @@ Party Up displays descriptions as plain text. Links, HTML and dice expressions s
 
 Keep each file and its exported form within 256 KiB. Export uses a consistent field and section order, writes default values explicitly and normalizes line endings and spacing between entries. It preserves the monster’s data and paragraph breaks. This format is for personal monsters. Bundled SRD entries remain separate with their own attribution and license.
 
+In **My monsters**, **Edit Monster** opens the saved fields and card preview. **Save Changes** uses the same Markdown format, ID and file, including files with a custom filename. To keep two versions, start with **Copy a Monster**. A changed or moved file must be reloaded before you can edit it in the app.
+
+## Special forms
+
+A copied form records your configured HP, AC, speed and choices. The source formulas and conditional abilities travel with the card. A value of `cr: "none"` keeps the creature out of random CR totals. A value of `initiative_bonus: shared` lets the GM select a summoner during initiative setup. Use these same values in the editor. Older Party Up builds may reject these fields or a Credits section.
+
 ## Credits and variants
+
+The header gives the playable stats. On credited SRD variants, **(printed)** marks inherited reference values when the current numbers differ. The original hit dice, XP, proficiency and other notes stay with the card. Reading a legacy file leaves its bytes untouched. Saving an edit or exporting writes the clarified labels.
 
 An optional `## Credits` section carries source information, license notices and changes. Each credit needs a `###` title and a description. Keep multiline notices together under one title. You can add more entries, including another change note with the same title. Party Up preserves them in order.
 

@@ -22,10 +22,8 @@ if [[ "${1:-}" == --preview ]]; then
     plutil -replace CFBundleDisplayName -string "$name" "$app/Contents/Info.plist"
     plutil -insert PartyUpInkPreview -bool YES "$app/Contents/Info.plist"
 fi
-mkdir -p "$app/Contents/Resources/Examples"
-install -m 644 Examples/bell-hound.md "$app/Contents/Resources/Examples/"
 install -m 644 LICENSE "$app/Contents/Resources/LICENSE"
-install -m 644 Sources/PartyUp/SRD/{NOTICE.txt,monsters.json} "$app/Contents/Resources/SRD/"
+install -m 644 Sources/PartyUp/SRD/{NOTICE.txt,monsters.json,forms.json} "$app/Contents/Resources/SRD/"
 install -m 644 Sources/PartyUp/Brand/party-up.svg "$app/Contents/Resources/Brand/"
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"

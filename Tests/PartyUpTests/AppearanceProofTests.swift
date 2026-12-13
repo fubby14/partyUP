@@ -70,10 +70,12 @@ final class AppearanceProofTests: XCTestCase {
                                      origin: .blank, cancel: {}, onSave: { _ in })
         try await render(builder, size: NSSize(width: 900, height: 550),
                          to: folder.appendingPathComponent("monster-builder.png"))
+        XCTAssertTrue(library.myMonsters.isEmpty)
+        try await render(BestiarySheet(library: library), size: NSSize(width: 900, height: 550),
+                         to: folder.appendingPathComponent("bestiary-empty.png"))
         try library.add(hound)
-        let menu = BestiarySheet(library: library, exampleURL: example)
-        XCTAssertEqual(menu.example, hound)
-        try await render(menu, size: NSSize(width: 900, height: 550),
+        XCTAssertEqual(library.myMonsters, [hound])
+        try await render(BestiarySheet(library: library), size: NSSize(width: 900, height: 550),
                          to: folder.appendingPathComponent("bestiary.png"))
         // These fixed-size sheets fit the 940 × 605 minimum client area.
         @MainActor func compact<V: View>(_ view: V, _ name: String) async throws {
@@ -83,7 +85,7 @@ final class AppearanceProofTests: XCTestCase {
         }
         for (name, query, id) in [("source-picker", "", hound.id), ("search", "priest", priest.id),
                                  ("no-match", "zzz-no-match", priest.id)] {
-            let picker = MonsterSourcePicker(library: library, search: .constant(query), selection: .constant(id),
+            let picker = MonsterSourcePicker(library: library, search: .constant(query), rating: .constant(.lowFirst), selection: .constant(id),
                                              back: {}, choose: { _ in })
             try await compact(picker, name)
         }
@@ -102,7 +104,19 @@ final class AppearanceProofTests: XCTestCase {
         try library.add(keeper)
         let fresh = try Library.load(directory: isolated)
         XCTAssertTrue(fresh.myMonsters.contains(keeper))
-        try await compact(BestiarySheet(library: fresh, exampleURL: example), "saved-copy")
+        try await compact(BestiarySheet(library: fresh), "saved-copy")
+        var longName = fresh.variantDraft(from: hound)
+        longName.name = "The Moth Who Tends the Lamps at the Very Last House on Lantern Wood Lane"
+        longName.cr = "11/8"
+        try fresh.add(longName.makeMonster())
+        try await compact(BestiarySheet(library: fresh), "my-monsters-compact")
+        var edit = MonsterDraft(monster: keeper)
+        XCTAssertEqual(try edit.makeMonster(), keeper)
+        edit.name = "Keeper of the Midnight Bell"
+        edit.hp = "61"
+        try await compact(MonsterBuilder(library: fresh, draft: .constant(edit), origin: .edit(keeper),
+                                         cancel: {}, onSave: { _ in }), "edit-monster-compact")
+        XCTAssertEqual(try Library.load(directory: isolated).myMonsters, fresh.myMonsters)
         try await render(PartyEditor(table: table).inkTheme().background(Ink.canvas),
                          size: NSSize(width: 470, height: 500),
                          to: folder.appendingPathComponent("party-editor.png"))
@@ -113,6 +127,13 @@ final class AppearanceProofTests: XCTestCase {
         table.begin(.custom, library: library)
         table.draft.picked = [hound, warrior, warrior]
         try await screen("custom")
+        table.draft.catalogRating = .only(4)
+        try await screen("cr-half")
+        table.draft.catalogRating = .highFirst
+        try await screen("cr-high")
+        table.draft.catalogRating = .only(CR.unrated)
+        try await screen("cr-unrated")
+        table.draft.catalogRating = .lowFirst
         table.prepare()
         table.draft.rolls = [hound.id: 16, warrior.id: 11]
         table.enterPartyTotal("14", at: 1)
@@ -122,6 +143,61 @@ final class AppearanceProofTests: XCTestCase {
         try await screen("initiative")
         table.start(totals: try XCTUnwrap(table.partyTotals))
         try await screen("bell-hound")
+        let lich = try XCTUnwrap(library.monsters.first { $0.id == "lich" })
+        let dragon = try XCTUnwrap(library.monsters.first { $0.id == "ancient-red-dragon" })
+        let spirit = try XCTUnwrap(library.specialForms.first { $0.id == "draconic-spirit" })
+        let summon = try XCTUnwrap(spirit.resolve(level: 6, choice: "Cold", summonerHP: nil))
+        let setup = FormSetup(form: spirit, action: "Add to Lineup", cancel: {}, use: { _ in })
+        try await compact(setup, "summon-form")
+        let browse = MonsterSourcePicker(library: library, search: .constant("dragon"), rating: .constant(.lowFirst), selection: .constant(dragon.id),
+                                         back: {}, choose: { _ in })
+        try await compact(browse, "catalog-search")
+        let half = MonsterSourcePicker(library: library, search: .constant("hound"), rating: .constant(.only(4)),
+                                       selection: .constant(hound.id), back: {}, choose: { _ in })
+        try await compact(half, "copy-cr-search")
+        for (suffix, card, index) in [("lich-spells", lich, 1), ("dragon-details", dragon, 2), ("dragon-actions", dragon, 0)] {
+            let panel = MonsterCard(monster: card, name: card.name, hp: card.hp, initialTab: index)
+            try await render(panel.padding(18).background(Ink.canvas).inkTheme(),
+                             size: NSSize(width: 550, height: 570),
+                             to: folder.appendingPathComponent(suffix + ".png"))
+        }
+        table.end()
+        table.begin(.custom, library: library)
+        table.draft.picked = [dragon, lich, lich, summon]
+        try await screen("full-catalog")
+        table.prepare()
+        table.draft.rolls = [dragon.id: 24, lich.id: 17]
+        table.draft.summoners[summon.id] = .party(1)
+        for (index, total) in ["20", "16", "9"].enumerated() { table.enterPartyTotal(total, at: index) }
+        try await screen("shared-initiative")
+        table.start(totals: try XCTUnwrap(table.partyTotals))
+        let active = try XCTUnwrap(table.combat?.current)
+        XCTAssertEqual(active.monster?.id, dragon.id)
+        table.combat?.changeHP(id: active.id, delta: -137)
+        let copy = try XCTUnwrap(table.combat?.order.first { $0.monster?.id == lich.id })
+        table.combat?.changeHP(id: copy.id, delta: -62)
+        try await screen("hp-sliders")
+        table.combat?.changeHP(id: active.id, delta: -dragon.hp)
+        try await screen("zero-current")
+        table.end()
+        table.begin(.random, library: library)
+        table.draft.picked = [priest, hound, hound]
+        table.draft.count = 3
+        table.draft.pins = [1]
+        table.end()
+        table.begin(.custom, library: library)
+        table.draft.picked = [priest, summon, summon]
+        table.end()
+        try await screen("resume")
+        table.begin(.random, library: library)
+        try await screen("pinned")
+        table.end()
+        table.begin(.custom, library: library)
+        table.prepare()
+        table.draft.rolls = [priest.id: 14]
+        table.draft.assignSummoner(.party(1), to: summon.id, copy: 1)
+        for (index, total) in ["14", "9", "14"].enumerated() { table.enterPartyTotal(total, at: index) }
+        try await screen("ties-and-casters")
         let spells = MonsterCard(monster: priest, name: priest.name, hp: priest.hp, initialTab: 1)
         try await render(spells.padding(18).background(Ink.canvas).inkTheme(),
                          size: NSSize(width: 550, height: 570),

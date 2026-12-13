@@ -59,7 +59,10 @@ final class BestiaryStoreTests: XCTestCase {
         let library = try Library.load(directory: root)
         var input = MonsterDraft()
         input.name = "Milk Moth"
-        input.cr = "1/8"
+        // CR 1/8 is shared by many bundled creatures. Select an unused eighth
+        // so the single-creature draw always selects this personal card.
+        let used = Set(library.monsters.map(\.cr8))
+        input.cr = CR.input(try XCTUnwrap((1...1600).first { !used.contains($0) }))
         input.actions = [.init(name: "Blink", text: "Fade away.\n\nReappear five feet away.")]
         let moth = try input.makeMonster()
         try library.add(moth)
@@ -71,7 +74,7 @@ final class BestiaryStoreTests: XCTestCase {
         let table = Table.inkPreview()
         table.begin(.random, library: restored)
         table.draft.count = 1
-        table.draft.target = "1/8"
+        table.draft.target = input.cr
         table.draft.roll(restored.monsters)
         XCTAssertEqual(table.draft.picked, [moth])
         XCTAssertTrue(table.draft.ready)

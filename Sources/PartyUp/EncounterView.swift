@@ -4,13 +4,11 @@ struct EncounterView: View {
     let table: Table
     let library: Library
     @Bindable var draft: Draft
-    @State private var search = ""
     @State private var inspect: Monster?
+    @State private var confirmReset = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var random: Bool { draft.mode == .random }
-    var matches: [Monster] {
-        library.monsters.filter { $0.matches(search) }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -18,6 +16,17 @@ struct EncounterView: View {
                 Button { table.end() } label: { Label("Home", systemImage: "chevron.left") }
                 Heading(random ? "Random encounter" : "Custom encounter")
                 Spacer()
+                if random || !draft.picked.isEmpty {
+                    Button("Start Over…") { confirmReset = true }
+                        .confirmationDialog(random ? "Reset the budget, remove all pins and roll a new encounter?" :
+                                                "Clear this lineup and start a new encounter?",
+                                            isPresented: $confirmReset, titleVisibility: .visible) {
+                            Button("Start Over", role: .destructive) {
+                                table.startOver(draft.mode, library: library)
+                            }
+                            Button("Cancel", role: .cancel) {}
+                        }
+                }
                 Button("Roll Initiative") { table.prepare() }.prominent().disabled(!draft.ready)
             }
             HStack(alignment: .top, spacing: 18) {
@@ -27,7 +36,7 @@ struct EncounterView: View {
         }
         .sheet(item: $inspect) { monster in
             VStack(alignment: .trailing, spacing: 12) {
-                MonsterCard(monster: monster, name: monster.name, hp: monster.hp)
+                MonsterCard(monster: monster, name: monster.displayName, hp: monster.hp)
                 HStack {
                     if monster.isPersonal { ExportMonsterButton(monster: monster) }
                     Spacer()
@@ -38,21 +47,27 @@ struct EncounterView: View {
     }
 
     private var catalog: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let results = CatalogResults(library, search: draft.catalogSearch, rating: draft.catalogRating)
+        let forms = SpecialFormRows(forms: results.forms, showAll: results.expandForms, action: "Add to Lineup") {
+            draft.adjust($0, by: 1)
+        }
+        return VStack(alignment: .leading, spacing: 14) {
             HStack {
-                Heading("Bestiary", 23)
-                Spacer()
-                TextField("Name, type or tag", text: $search)
+                Heading("Bestiary", 23).fixedSize()
+                Spacer(minLength: 16)
+                TextField("Name, type or tag", text: $draft.catalogSearch)
                     .textFieldStyle(.roundedBorder).frame(maxWidth: 245)
+                ChallengePicker(library: library, rating: $draft.catalogRating)
             }
             Ink.gap
-            if matches.isEmpty {
+            if results.count == 0 {
                 InkPlaceholder(title: "No creatures found", systemImage: "magnifyingglass",
-                               detail: "Try another name or creature type.")
+                               detail: "Try another search or choose All CRs.")
             } else {
                 ScrollView {
-                    VStack(spacing: 0) {
-                        ForEach(matches) { monster in
+                    LazyVStack(spacing: 0) {
+                        if draft.catalogRating != .highFirst { forms }
+                        ForEach(results.cards) { monster in
                             HStack(spacing: 10) {
                                 crBadge(monster)
                                 cardLink(monster)
@@ -61,8 +76,9 @@ struct EncounterView: View {
                             }.padding(.vertical, 10)
                             Ink.gap
                         }
+                        if draft.catalogRating == .highFirst { forms }
                     }.padding(.horizontal, 4)
-                }
+                }.id(draft.catalogRating)
             }
         }.padding(20).frame(minWidth: 460, maxWidth: .infinity, maxHeight: .infinity).inkPanel()
     }
@@ -83,7 +99,7 @@ struct EncounterView: View {
                 TextField("3", text: $draft.target).accessibilityLabel("Total CR").controlSize(.large)
                     .multilineTextAlignment(.trailing).frame(width: 96).onSubmit { draft.roll(library.monsters) }
             }
-            Text("Add the creatures’ challenge ratings together. This total doesn’t measure party difficulty.")
+            Text("Add the creatures’ challenge ratings together. Unrated forms are available in custom encounters.")
                 .foregroundStyle(Ink.muted).fixedSize(horizontal: false, vertical: true)
             Button { draft.roll(library.monsters) } label: {
                 Label(draft.ready ? (draft.pins.isEmpty ? "Reroll" : "Reroll the Rest") : "Preview Encounter",
@@ -111,9 +127,17 @@ struct EncounterView: View {
     }
 
     private var suggestions: [Int] {
-        let near = CR.parse(draft.target) ?? 24
+        let near = CR.parseTotal(draft.target) ?? 24
         return Array(EncounterBuilder.targets(bestiary: library.monsters, count: draft.count, kept: draft.kept)
             .sorted { abs($0 - near) < abs($1 - near) }.prefix(3)).sorted()
+    }
+
+    private var lineupSummary: String {
+        let count = draft.picked.count
+        let label = "\(count) " + (count == 1 ? "creature" : "creatures")
+        if draft.unratedCount == 0 { return label + " · Total CR " + CR.label(draft.total) }
+        if draft.unratedCount == count { return label + " · No CR" }
+        return label + " · CR " + CR.label(draft.total) + " + \(draft.unratedCount) unrated"
     }
 
     private var preview: some View {
@@ -121,15 +145,11 @@ struct EncounterView: View {
             HStack {
                 Heading(random ? "Preview" : "Lineup", 23)
                 Spacer()
-                if !draft.picked.isEmpty {
-                    if random && !draft.pins.isEmpty {
-                        Button("Unpin All") { draft.pins.removeAll(); draft.message = nil }
-                    } else if !random {
-                        Button("Clear") { draft.picked.removeAll() }
-                    }
+                if random && !draft.pins.isEmpty {
+                    Button("Unpin All") { draft.pins.removeAll(); draft.message = nil }
                 }
             }
-            Text("\(draft.picked.count) \(draft.picked.count == 1 ? "creature" : "creatures") · Total CR \(CR.label(draft.total))")
+            Text(lineupSummary)
                 .font(Ink.label(14)).padding(.horizontal, 7).padding(.vertical, 4).pinkLabel()
             Ink.gap
             if draft.picked.isEmpty {
@@ -150,7 +170,15 @@ struct EncounterView: View {
                                         draft.message = nil
                                     } label: {
                                         let pinned = draft.pins.contains(i)
-                                        Label(pinned ? "Kept" : "Keep", systemImage: pinned ? "pin.fill" : "pin")
+                                        Label {
+                                            Text(pinned ? "Kept" : "Keep")
+                                        } icon: {
+                                            Image(systemName: pinned ? "pin.fill" : "pin")
+                                                .animation(reduceMotion ? nil : InkMotion.spring) { pin in
+                                                    pin.rotationEffect(.degrees(pinned || reduceMotion ? 0 : 22 * InkMotion.intensity),
+                                                                       anchor: .bottom)
+                                                }
+                                        }
                                             .frame(width: 66, height: 21)
                                             .foregroundStyle(pinned ? Ink.onPink : Ink.text)
                                             .background(pinned ? Ink.pink : .clear, in: RoundedRectangle(cornerRadius: 4))
@@ -187,7 +215,7 @@ struct EncounterView: View {
     func cardLink(_ monster: Monster) -> some View {
         Button { inspect = monster } label: {
             VStack(alignment: .leading, spacing: 3) {
-                Text(monster.name).font(Ink.name())
+                Text(monster.displayName).font(Ink.name())
                 Text("AC \(monster.ac) · \(monster.hp) HP").font(Ink.info(14)).foregroundStyle(Ink.muted)
             }
         }.buttonStyle(.plain).help("View \(monster.name) card")

@@ -58,7 +58,33 @@ enum Ink {
     }
 }
 
+// Motion belongs to the decoration, never to a list row or its hit target.
+enum InkMotion {
+    static let intensity: CGFloat = 1
+    static let buttonIntensity: CGFloat = 1
+    static let buttonDuration = 0.46
+    static let duration = 0.32
+    static let resultSeconds = 0.95
+    static var spring: Animation { .spring(duration: duration, bounce: 0.38) }
+}
+
+private struct InkStamp: ViewModifier {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var settled = false
+
+    func body(content: Content) -> some View {
+        let lift = settled || reduceMotion ? 0 : InkMotion.intensity
+        content
+            .scaleEffect(1 - 0.34 * lift)
+            .rotationEffect(.degrees(-9 * lift))
+            .offset(y: 3 * lift)
+            .onAppear { withAnimation(reduceMotion ? nil : InkMotion.spring) { settled = true } }
+    }
+}
+
 extension View {
+    func inkStamp() -> some View { modifier(InkStamp()) }
+
     func inkTheme() -> some View {
         font(Ink.info()).foregroundStyle(Ink.text).tint(Ink.pink)
             .buttonStyle(InkButton()).environment(\.colorScheme, .dark).preferredColorScheme(.dark)
@@ -94,8 +120,7 @@ private struct InkButton: ButtonStyle {
             .frame(minHeight: large ? 18 : 16)
             .padding(.horizontal, large ? 14 : 9).padding(.vertical, large ? 9 : 5)
             .background(fill ? Ink.pink : Ink.control.opacity(enabled ? 1 : 0.5), in: shape)
-            .overlay { if configuration.isPressed { shape.fill(Ink.text.opacity(0.15)) } }
-            .contentShape(shape)
+            .modifier(InkPress(down: configuration.isPressed, surface: large ? .large : .regular))
     }
 }
 

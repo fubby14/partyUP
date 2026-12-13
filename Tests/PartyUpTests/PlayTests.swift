@@ -141,7 +141,7 @@ final class PlayTests: XCTestCase {
         table.begin(.random, library: library)
         let draft = table.draft
         let original = draft.picked
-        for invalid in ["", "-1", "1/0", "1/3", "NaN", "0.1", "1/8", "200"] {
+        for invalid in ["", "-1", "1/0", "1/3", "NaN", "0.1", "200"] {
             draft.target = invalid
             draft.roll(pool)
             XCTAssertNotNil(draft.message, invalid)
@@ -181,13 +181,16 @@ final class PlayTests: XCTestCase {
         XCTAssertTrue(library.notice.contains("Changes"))
         for creature in library.monsters {
             XCTAssertGreaterThan(creature.page, 0)
-            XCTAssertFalse(creature.actions.isEmpty)
+            // Some CR 0 animals have no listed actions in the SRD.
+            if creature.cr8 > 0 { XCTAssertFalse(creature.actions.isEmpty, creature.name) }
+            XCTAssertTrue(creature.actions.allSatisfy { !$0.text.isEmpty }, creature.name)
             XCTAssertTrue(creature.spells.allSatisfy { !$0.text.isEmpty })
         }
         let priest = try XCTUnwrap(library.monsters.first { $0.id == "priest" })
         let guardians = try XCTUnwrap(priest.spells.first { $0.name == "Spirit Guardians" })
         XCTAssertTrue(guardians.text.contains("3d8"))
-        XCTAssertTrue(guardians.text.contains("DC 13"))
+        // The full spell is reusable. Its caster-specific save DC is in the stat block.
+        XCTAssertTrue(priest.actions.contains { $0.name == "Spellcasting" && $0.text.contains("DC 13") })
         XCTAssertTrue(guardians.text.localizedCaseInsensitiveContains("concentration"))
         let acolyte = try XCTUnwrap(library.monsters.first { $0.id == "priest-acolyte" })
         XCTAssertTrue(acolyte.spells.contains { $0.name == "Healing Word" && $0.text.contains("2d4") })

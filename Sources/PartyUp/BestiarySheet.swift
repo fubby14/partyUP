@@ -28,7 +28,6 @@ private struct MarkdownFile: FileDocument {
 
 struct ExportMonsterButton: View {
     let monster: Monster
-    var title = "Export Markdown…"
     @State private var exporting = false
     @State private var file: MarkdownFile?
     @State private var problem: String?
@@ -40,7 +39,7 @@ struct ExportMonsterButton: View {
                 exporting = true
             } catch { problem = error.localizedDescription }
         } label: {
-            Label(title, systemImage: "square.and.arrow.up")
+            Label("Export Markdown…", systemImage: "square.and.arrow.up")
         }
         .fileExporter(isPresented: $exporting, document: file, contentType: .monsterMarkdown,
                       defaultFilename: String(monster.id.split(separator: "/").last ?? "monster") + ".md") { result in
@@ -55,7 +54,6 @@ struct ExportMonsterButton: View {
 
 struct BestiarySheet: View {
     let library: Library
-    let example: Monster?
     @Environment(\.dismiss) private var dismiss
     @State private var importing = false
     private enum Step {
@@ -63,15 +61,11 @@ struct BestiarySheet: View {
     }
     @State private var step = Step.menu
     @State private var search = ""
+    @State private var rating = CRFilter.lowFirst
     @State private var selection: String?
     @State private var draft = MonsterDraft()
-    @State private var saved: Monster?
+    @State private var saved: String?
     @State private var problem: String?
-
-    init(library: Library, exampleURL: URL? = Bundle.main.url(forResource: "bell-hound", withExtension: "md", subdirectory: "Examples")) {
-        self.library = library
-        self.example = exampleURL.flatMap { try? BestiaryStore.readMonster(at: $0) }
-    }
 
     var body: some View {
         Group {
@@ -79,7 +73,8 @@ struct BestiarySheet: View {
             case .menu:
                 menu
             case .picker:
-                MonsterSourcePicker(library: library, search: $search, selection: $selection, back: { step = .menu }) { source in
+                MonsterSourcePicker(library: library, search: $search, rating: $rating,
+                                    selection: $selection, back: { step = .menu }) { source in
                     selection = source.id
                     draft = library.variantDraft(from: source)
                     step = .editor(.copy(source.name))
@@ -88,7 +83,7 @@ struct BestiarySheet: View {
                 MonsterBuilder(library: library, draft: $draft, origin: origin, cancel: {
                     step = origin.isCopy ? .picker : .menu
                 }) {
-                    saved = $0
+                    saved = origin.original == nil ? "\($0.name) added to your bestiary." : "Changes saved to \($0.name)."
                     step = .menu
                 }
             }
@@ -122,6 +117,7 @@ struct BestiarySheet: View {
             }
             HStack(spacing: 14) {
                 choice("Import Markdown File", symbol: "doc.badge.plus", detail: "Review a party-up/1 file before saving.") {
+                    saved = nil
                     importing = true
                 }
                 choice("Build a Monster", symbol: "pencil", detail: "Start with a name and fill in the card.") {
@@ -132,16 +128,17 @@ struct BestiarySheet: View {
                 choice("Copy a Monster", symbol: "doc.on.doc", detail: "Start from an existing monster in the SRD or your own bestiary.") {
                     saved = nil
                     search = ""
+                    rating = .lowFirst
                     selection = nil
                     step = .picker
                 }
             }
-            if let example {
-                ExportMonsterButton(monster: example, title: "Save Example Markdown…")
-            }
             if let saved {
-                Label("\(saved.name) added. Ready for custom and random encounters.", systemImage: "checkmark.circle.fill")
-                    .font(Ink.label()).foregroundStyle(Ink.pink).lineLimit(2)
+                Label {
+                    Text(saved)
+                } icon: {
+                    Image(systemName: "checkmark.circle.fill").inkStamp().accessibilityHidden(true)
+                }.font(Ink.label()).foregroundStyle(Ink.pink).lineLimit(2)
             }
             Heading("My monsters", 21)
             ScrollView {
@@ -154,12 +151,22 @@ struct BestiarySheet: View {
                             .foregroundStyle(Ink.muted)
                     }
                     ForEach(library.myMonsters.sorted { $0.name < $1.name }) { monster in
-                        HStack(spacing: 12) {
+                        HStack(spacing: 10) {
                             Text("CR \(CR.label(monster.cr8))").font(Ink.label(13))
-                                .padding(.vertical, 4).padding(.horizontal, 8).pinkLabel()
-                            Text(monster.name).font(Ink.name()).lineLimit(2).help(monster.id)
-                            Spacer()
-                            ExportMonsterButton(monster: monster)
+                                .padding(.vertical, 4).padding(.horizontal, 8).pinkLabel().fixedSize()
+                            Text(monster.name).font(Ink.name()).lineLimit(2)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .help("\(monster.name) · \(monster.id)")
+                            Button {
+                                saved = nil
+                                draft = MonsterDraft(monster: monster)
+                                step = .editor(.edit(monster))
+                            } label: {
+                                Label("Edit Monster", systemImage: "square.and.pencil")
+                            }
+                            .fixedSize().accessibilityLabel("Edit Monster · \(monster.name)")
+                            ExportMonsterButton(monster: monster).fixedSize()
+                                .accessibilityLabel("Export Markdown · \(monster.name)")
                         }
                         .padding(12).inkPanel()
                     }
@@ -177,7 +184,7 @@ struct BestiarySheet: View {
                     .fixedSize(horizontal: false, vertical: true).frame(minHeight: 34, alignment: .topLeading)
             }
             .padding(17).frame(maxWidth: .infinity, alignment: .leading).inkPanel(Ink.tile).contentShape(Rectangle())
-        }.buttonStyle(.plain).accessibilityLabel(title)
+        }.buttonStyle(InkChoice()).accessibilityLabel(title)
     }
 }
 
@@ -185,8 +192,16 @@ struct MonsterBuilder: View {
     let library: Library
     @Binding var draft: MonsterDraft
     enum Origin {
-        case blank, file(String), copy(String)
+        case blank, file(String), copy(String), edit(Monster)
         var isCopy: Bool { if case .copy = self { return true }; return false }
+        var original: Monster? { if case .edit(let monster) = self { return monster }; return nil }
+        var saveTitle: String {
+            switch self {
+            case .blank, .file: "Save to Bestiary"
+            case .copy: "Save as New Monster"
+            case .edit: "Save Changes"
+            }
+        }
     }
     let origin: Origin
     let cancel: () -> Void
@@ -198,8 +213,11 @@ struct MonsterBuilder: View {
     var body: some View {
         let review = Result { try draft.makeMonster() }
         let conflict = (try? review.get()).flatMap { monster -> String? in
-            do { try BestiaryStore.checkCollision(monster, against: library.monsters); return nil }
-            catch { return error.localizedDescription }
+            do {
+                if let original = origin.original { try library.checkEdit(monster, replacing: original) }
+                else { try library.checkAdd(monster) }
+                return nil
+            } catch { return error.localizedDescription }
         }
         return VStack(alignment: .leading, spacing: 14) {
             HStack {
@@ -212,29 +230,37 @@ struct MonsterBuilder: View {
                 case .copy(let source):
                     Heading("Edit a Copy", 26).fixedSize()
                     Text("From " + source).font(Ink.info(14)).foregroundStyle(Ink.muted).lineLimit(1).help(source)
+                case .edit(let original):
+                    Heading("Edit Monster", 26).fixedSize()
+                    Text(original.name).font(Ink.info(14)).foregroundStyle(Ink.muted).lineLimit(1).help(original.name)
                 }
                 Spacer()
                 Button("Cancel") {
-                    if origin.isCopy, let initialDraft, initialDraft != draft { confirmDiscard = true }
+                    if let initialDraft, initialDraft != draft { confirmDiscard = true }
                     else { cancel() }
                 }
                 .keyboardShortcut(.cancelAction)
-                .confirmationDialog("Discard changes to this copy?", isPresented: $confirmDiscard, titleVisibility: .visible) {
-                    Button("Discard Copy", role: .destructive, action: cancel)
+                .confirmationDialog(origin.isCopy ? "Discard changes to this copy?" : "Discard unsaved changes?",
+                                    isPresented: $confirmDiscard, titleVisibility: .visible) {
+                    Button(origin.isCopy ? "Discard Copy" : "Discard Changes", role: .destructive, action: cancel)
                     Button("Keep Editing", role: .cancel) {}
                 }
-                Button(origin.isCopy ? "Save as New Monster" : "Save to Bestiary") {
+                .fixedSize()
+                Button(origin.saveTitle) {
                     do {
-                        let monster = try review.get()
-                        try library.add(monster)
+                        // SwiftUI can retain the shortcut's original action across renders.
+                        // Read the binding here so the shortcut and click save the live card.
+                        let monster = try draft.makeMonster()
+                        if let original = origin.original { try library.update(monster, replacing: original) }
+                        else { try library.add(monster) }
                         onSave(monster)
                     } catch { saveError = error.localizedDescription }
                 }
-                .prominent().keyboardShortcut("s", modifiers: .command)
+                .prominent().fixedSize().keyboardShortcut("s", modifiers: .command)
                 .disabled((try? review.get()) == nil || conflict != nil)
             }
             HStack(alignment: .top, spacing: 14) {
-                MonsterForm(draft: $draft).padding(12).frame(width: 403).inkPanel()
+                MonsterForm(draft: $draft, editing: origin.original != nil).padding(12).frame(width: 403).inkPanel()
                 switch review {
                 case .success(let monster):
                     MonsterCard(monster: monster, name: monster.name, hp: monster.hp)
@@ -252,6 +278,13 @@ struct MonsterBuilder: View {
                         Text("Saved as a local Markdown file. Export a copy anytime from My monsters.")
                     case .file:
                         Text("Review and save a local copy. The original file stays untouched.")
+                    case .edit(let original):
+                        HStack {
+                            Text("Save Changes updates this monster in its existing file.").fixedSize()
+                            Spacer()
+                            Label(original.id, systemImage: "lock").lineLimit(1).truncationMode(.middle)
+                                .help("The ID stays the same when you rename this monster.")
+                        }
                     case .copy:
                         HStack {
                             Text("Rename this copy freely. The original stays unchanged.").fixedSize()
@@ -264,7 +297,7 @@ struct MonsterBuilder: View {
                 }.foregroundStyle(Ink.muted).font(Ink.info(14))
             }
         }
-        .onAppear { initialDraft = draft }
+        .onAppear { if initialDraft == nil { initialDraft = draft } }
         .onChange(of: draft) { _, _ in saveError = nil }
         .padding(18).frame(width: 900, height: 550)
         .background(Ink.canvas).inkTheme()

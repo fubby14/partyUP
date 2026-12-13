@@ -21,6 +21,7 @@ final class VariantTests: XCTestCase {
         XCTAssertEqual(copy.hp, original.hp)
         XCTAssertEqual(copy.ac, original.ac)
         XCTAssertEqual(copy.initiative, original.initiative)
+        XCTAssertEqual(copy.sharesInitiative, original.sharesInitiative)
         XCTAssertEqual(copy.speed, original.speed)
         XCTAssertEqual(copy.abilities, original.abilities)
         XCTAssertEqual(copy.tags, original.tags)
@@ -46,7 +47,10 @@ final class VariantTests: XCTestCase {
         let library = try Library.load()
         let originals = library.monsters
         XCTAssertFalse(originals.isEmpty)
-        let recipient = try Library.load(directory: root.appendingPathComponent("Recipient"))
+        // Batch the imports, then reload once. Calling Library.add for each
+        // card would re-parse the entire growing directory on every iteration.
+        let recipient = BestiaryStore(directory: root.appendingPathComponent("Recipient"))
+        var expected: [Monster] = []
         for (index, source) in originals.enumerated() {
             let copy = try library.variantDraft(from: source).makeMonster()
             assertCopy(copy, of: source)
@@ -60,14 +64,15 @@ final class VariantTests: XCTestCase {
             XCTAssertEqual(imported, copy)
             let reviewed = try MonsterDraft(monster: imported).makeMonster()
             XCTAssertEqual(reviewed, copy)
-            try recipient.add(reviewed)
+            try recipient.insert(reviewed)
+            expected.append(reviewed)
             XCTAssertEqual(try Data(contentsOf: file), data)
         }
         XCTAssertEqual(library.monsters, originals)
         let reopened = try Library.load(directory: root.appendingPathComponent("Recipient"))
         XCTAssertTrue(reopened.warnings.isEmpty)
         XCTAssertEqual(reopened.myMonsters.count, originals.count)
-        XCTAssertEqual(reopened.myMonsters, recipient.myMonsters)
+        XCTAssertEqual(reopened.myMonsters.sorted { $0.id < $1.id }, expected.sorted { $0.id < $1.id })
         XCTAssertEqual(reopened.monsters.filter { !$0.isPersonal }, originals)
     }
 
@@ -166,7 +171,7 @@ final class VariantTests: XCTestCase {
     func testSavedVariantIsPlayableAlongsideItsSourceAndInExactRandomRolls() throws {
         let directory = try scratchDirectory()
         let library = try Library.load(directory: directory)
-        let source = try XCTUnwrap(library.monsters.first { !$0.spells.isEmpty })
+        let source = try XCTUnwrap(library.monsters.first { !$0.spells.isEmpty && !$0.sharesInitiative && $0.cr8 >= 0 })
         var draft = library.variantDraft(from: source)
         // Give the variant a unique CR so the random assertion is deterministic.
         let used = Set(library.monsters.map(\.cr8))

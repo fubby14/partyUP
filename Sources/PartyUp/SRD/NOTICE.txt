@@ -2,6 +2,12 @@ This work includes material from the System Reference Document 5.2.1 (“SRD 5.2
 
 Changes in Party Up
 
+The English SRD 5.2.1 stat blocks and spell descriptions in monsters.json and forms.json are adapted under CC BY 4.0, separate from the MIT software license. Page numbers refer to that printing. Party Up reorders fields for the card, joins wrapped words, labels action types, stores challenge ratings in eighths, uses printed average HP and uses the signed initiative modifier for rolls. The five unrated forms retain their formulas. Their configured cards calculate values from the selected form, spell level or summoner maximum. The four spell forms share their caster’s initiative.
+
+Spell references include casting notes and page numbers. Tables are reflowed as text. Where the English text of Telekinesis ends mid-example on p. 168, a bracketed note marks the end. The Gray Ooze (p. 293) and Invisible Stalker (p. 301) have inconsistent printed initiative pairs. Their signed modifiers are retained. The Young White Dragon’s INT save on p. 340 is an unsigned 2 in print.
+
+Earlier changes in the starter catalog
+
 The monster cards and spell summaries in monsters.json are adaptations under CC BY 4.0, separate from the MIT software license. Selected stat blocks and spells were reorganized, shortened and reworded for play. Cards use fixed HP, store challenge ratings in eighths and show spells at their base level with the caster’s modifiers and special casting rules applied. The Priest Acolyte’s save DC of 12 is calculated from Wisdom and proficiency (p. 106).
 
 Page references use the English SRD 5.2.1. See p. 257 for spellcasting and limited uses.

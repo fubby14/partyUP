@@ -1,0 +1,398 @@
+[
+  {
+    "id": "animated-object",
+    "name": "Animated Object",
+    "kind": "Huge or Smaller Construct",
+    "ac": "15",
+    "hp": "10 (Medium or smaller), 20 (Large), 40 (Huge)",
+    "initiative": null,
+    "speed": "30 ft.",
+    "abilities": [
+      16,
+      10,
+      10,
+      3,
+      3,
+      1
+    ],
+    "details": [
+      {
+        "name": "Saving throws",
+        "text": "STR +3, DEX +0, CON +0, INT -4, WIS -4, CHA -5"
+      },
+      {
+        "name": "Immunities",
+        "text": "Poison, Psychic; Charmed, Exhaustion, Frightened, Paralyzed, Poisoned"
+      },
+      {
+        "name": "Senses",
+        "text": "Blindsight 30 ft.; Passive Perception 6"
+      },
+      {
+        "name": "Languages",
+        "text": "Understands the languages you know"
+      },
+      {
+        "name": "Alignment",
+        "text": "Unaligned"
+      },
+      {
+        "name": "Challenge",
+        "text": "None (XP 0; PB equals your Proficiency Bonus)"
+      },
+      {
+        "name": "Hit points",
+        "text": "10 (Medium or smaller), 20 (Large), 40 (Huge)"
+      },
+      {
+        "name": "Armor Class",
+        "text": "15"
+      },
+      {
+        "name": "Initiative",
+        "text": "Shares the caster’s count. No separate modifier is printed."
+      }
+    ],
+    "traits": [],
+    "actions": [
+      {
+        "name": "Slam",
+        "text": "Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: Force damage equal to 1d4 + 3 (Medium or smaller), 2d6 + 3 + your spellcasting ability modifier (Large), or 2d12 + 3 + your spellcasting ability modifier (Huge)."
+      }
+    ],
+    "spells": [
+      {
+        "name": "Animate Objects",
+        "text": "Level 5 Transmutation (Bard, Sorcerer, Wizard)\nCasting Time: Action\nRange: 120 feet\nComponents: V, S\nDuration: Concentration, up to 1 minute\n\nObjects animate at your command. Choose a number of nonmagical objects within range that aren’t being worn or carried, aren’t fixed to a surface, and aren’t Gargantuan. The maximum number of objects is equal to your spellcasting ability modifier; for this number, a Medium or smaller target counts as one object, a Large target counts as two, and a Huge target counts as three.\n\nEach target animates, sprouts legs, and becomes a Construct that uses the Animated Object stat block; this creature is under your control until the spell ends or until it is reduced to 0 Hit Points. Each creature you make with this spell is an ally to you and your allies. In combat, it shares your Initiative count and takes its turn immediately after yours.\n\nUntil the spell ends, you can take a Bonus Action to mentally command any creature you made with this spell if the creature is within 500 feet of you (if you control multiple creatures, you can command any of them at the same time, issuing the same command to each one). If you issue no commands, the creature takes the Dodge action and moves only to avoid harm. When the creature drops to 0 Hit Points, it reverts to its object form, and any remaining damage carries over to that form.\n\nUsing a Higher-Level Spell Slot. The creature’s Slam damage increases by 1d4 (Medium or smaller), 1d6 (Large), or 1d12 (Huge) for each spell slot level above 5.\n\nAnimated Object · stat block · p. 109\nHuge or Smaller Construct, Unaligned\nAC 15\nHP 10 (Medium or smaller), 20 (Large), 40 (Huge)\nSpeed 30 ft.\nAbility · Score / Modifier / Save\nStr 16/+3/+3 · Dex 10/+0/+0 · Con 10/+0/+0\nInt 3/−4/−4 · Wis 3/−4/−4 · Cha 1/−5/−5\nImmunities Poison, Psychic; Charmed, Exhaustion, Frightened, Paralyzed, Poisoned\nSenses Blindsight 30 ft.; Passive Perception 6\nLanguages Understands the languages you know\nCR None (XP 0; PB equals your Proficiency Bonus)\n\nActions\n\nSlam. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: Force damage equal to 1d4 + 3 (Medium or smaller), 2d6 + 3 + your spellcasting ability modifier (Large), or 2d12 + 3 + your spellcasting ability modifier (Huge).\n\nSRD 5.2.1 · pp. 108–109"
+      }
+    ],
+    "page": 109
+  },
+  {
+    "id": "otherworldly-steed",
+    "name": "Otherworldly Steed",
+    "kind": "Large Celestial, Fey, or Fiend (Your Choice)",
+    "ac": "10 + 1 per spell level",
+    "hp": "5 + 10 per spell level (the steed has a number of Hit Dice [d10s] equal to the spell’s level)",
+    "initiative": null,
+    "speed": "60 ft., Fly 60 ft. (requires level 4+ spell)",
+    "abilities": [
+      18,
+      12,
+      14,
+      6,
+      12,
+      8
+    ],
+    "details": [
+      {
+        "name": "Saving throws",
+        "text": "STR +4, DEX +1, CON +2, INT -2, WIS +1, CHA -1"
+      },
+      {
+        "name": "Senses",
+        "text": "Passive Perception 11"
+      },
+      {
+        "name": "Languages",
+        "text": "Telepathy 1 mile (works only with you)"
+      },
+      {
+        "name": "Alignment",
+        "text": "Neutral"
+      },
+      {
+        "name": "Challenge",
+        "text": "None (XP 0; PB equals your Proficiency Bonus)"
+      },
+      {
+        "name": "Hit points",
+        "text": "5 + 10 per spell level (the steed has a number of Hit Dice [d10s] equal to the spell’s level)"
+      },
+      {
+        "name": "Armor Class",
+        "text": "10 + 1 per spell level"
+      },
+      {
+        "name": "Initiative",
+        "text": "Shares the caster’s count. No separate modifier is printed."
+      }
+    ],
+    "traits": [
+      {
+        "name": "Life Bond",
+        "text": "When you regain Hit Points from a level 1+ spell, the steed regains the same number of Hit Points if you’re within 5 feet of it."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Otherworldly Slam",
+        "text": "Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d8 plus the spell’s level of Radiant (Celestial), Psychic (Fey), or Necrotic (Fiend) damage."
+      },
+      {
+        "name": "Bonus action · Fell Glare (Fiend Only; Recharges after a Long Rest)",
+        "text": "Wisdom Saving Throw: DC equals your spell save DC, one creature within 60 feet the steed can see. Failure: The target has the Frightened condition until the end of your next turn."
+      },
+      {
+        "name": "Bonus action · Fey Step (Fey Only; Recharges after a Long Rest)",
+        "text": "The steed teleports, along with its rider, to an unoccupied space of your choice up to 60 feet away from itself."
+      },
+      {
+        "name": "Bonus action · Healing Touch (Celestial Only; Recharges after a Long Rest)",
+        "text": "One creature within 5 feet of the steed regains a number of Hit Points equal to 2d8 plus the spell’s level."
+      }
+    ],
+    "spells": [
+      {
+        "name": "Find Steed",
+        "text": "Level 2 Conjuration (Paladin)\nCasting Time: Action\nRange: 30 feet\nComponents: V, S\nDuration: Instantaneous\n\nYou summon an otherworldly being that appears as a loyal steed in an unoccupied space of your choice within range. This creature uses the Otherworldly Steed stat block. If you already have a steed from this spell, the steed is replaced by the new one.\n\nThe steed resembles a Large, rideable animal of your choice, such as a horse, a camel, a dire wolf, or an elk. Whenever you cast the spell, choose the steed’s creature type—Celestial, Fey, or Fiend— which determines certain traits in the stat block.\n\nCombat. The steed is an ally to you and your allies. In combat, it shares your Initiative count, and it functions as a controlled mount while you ride it (as defined in the rules on mounted combat). If you have the Incapacitated condition, the steed takes its turn immediately after yours and acts independently, focusing on protecting you.\n\nDisappearance of the Steed. The steed disappears if it drops to 0 Hit Points or if you die. When it disappears, it leaves behind anything it was wearing or carrying. If you cast this spell again, you decide whether you summon the steed that disappeared or a different one.\n\nUsing a Higher-Level Spell Slot. Use the spell slot’s level for the spell’s level in the stat block.\n\nOtherworldly Steed · stat block · p. 131\nLarge Celestial, Fey, or Fiend (Your Choice), Neutral\nAC 10 + 1 per spell level\nHP 5 + 10 per spell level (the steed has a number of Hit Dice [d10s] equal to the spell’s level)\nSpeed 60 ft., Fly 60 ft. (requires level 4+ spell)\nAbility · Score / Modifier / Save\nStr 18/+4/+4 · Dex 12/+1/+1 · Con 14/+2/+2\nInt 6/−2/−2 · Wis 12/+1/+1 · Cha 8/−1/−1\nSenses Passive Perception 11\nLanguages Telepathy 1 mile (works only with you)\nCR None (XP 0; PB equals your Proficiency Bonus)\n\nTraits\n\nLife Bond. When you regain Hit Points from a level 1+ spell, the steed regains the same number of Hit Points if you’re within 5 feet of it.\n\nActions\n\nOtherworldly Slam. Melee Attack Roll: Bonus equals your spell attack modifier, reach 5 ft. Hit: 1d8 plus the spell’s level of Radiant (Celestial), Psychic (Fey), or Necrotic (Fiend) damage.\n\nBonus Actions\n\nFell Glare (Fiend Only; Recharges after a Long Rest). Wisdom Saving Throw: DC equals your spell save DC, one creature within 60 feet the steed can see. Failure: The target has the Frightened condition until the end of your next turn.\n\nFey Step (Fey Only; Recharges after a Long Rest). The steed teleports, along with its rider, to an unoccupied space of your choice up to 60 feet away from itself.\n\nHealing Touch (Celestial Only; Recharges after a Long Rest). One creature within 5 feet of the steed regains a number of Hit Points equal to 2d8 plus the spell’s level.\n\nSRD 5.2.1 · pp. 130–131"
+      }
+    ],
+    "page": 131
+  },
+  {
+    "id": "giant-insect",
+    "name": "Giant Insect",
+    "kind": "Large Beast",
+    "ac": "11 + the spell’s level",
+    "hp": "30 + 10 for each spell level above 4",
+    "initiative": null,
+    "speed": "40 ft., Climb 40 ft., Fly 40 ft. (Wasp only)",
+    "abilities": [
+      17,
+      13,
+      15,
+      4,
+      14,
+      3
+    ],
+    "details": [
+      {
+        "name": "Saving throws",
+        "text": "STR +3, DEX +1, CON +2, INT -3, WIS +2, CHA -4"
+      },
+      {
+        "name": "Senses",
+        "text": "Darkvision 60 ft.; Passive Perception 12"
+      },
+      {
+        "name": "Languages",
+        "text": "Understands the languages you know"
+      },
+      {
+        "name": "Alignment",
+        "text": "Unaligned"
+      },
+      {
+        "name": "Challenge",
+        "text": "None (XP 0; PB equals your Proficiency Bonus)"
+      },
+      {
+        "name": "Hit points",
+        "text": "30 + 10 for each spell level above 4"
+      },
+      {
+        "name": "Armor Class",
+        "text": "11 + the spell’s level"
+      },
+      {
+        "name": "Initiative",
+        "text": "Shares the caster’s count. No separate modifier is printed."
+      }
+    ],
+    "traits": [
+      {
+        "name": "Spider Climb",
+        "text": "The insect can climb difficult surfaces, including along ceilings, without needing to make an ability check."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The insect makes a number of attacks equal to half this spell’s level (round down)."
+      },
+      {
+        "name": "Poison Jab",
+        "text": "Melee Attack Roll: Bonus equals your spell attack modifier, reach 10 ft. Hit: 1d6 + 3 plus the spell’s level Piercing damage plus 1d4 Poison damage."
+      },
+      {
+        "name": "Web Bolt (Spider Only)",
+        "text": "Ranged Attack Roll: Bonus equals your spell attack modifier, range 60 ft. Hit: 1d10 + 3 plus the spell’s level Bludgeoning damage, and the target’s Speed is reduced to 0 until the start of the insect’s next turn."
+      },
+      {
+        "name": "Bonus action · Venomous Spew (Centipede Only)",
+        "text": "Constitution Saving Throw: Your spell save DC, one creature the insect can see within 10 feet. Failure: The target has the Poisoned condition until the start of the insect’s next turn."
+      }
+    ],
+    "spells": [
+      {
+        "name": "Giant Insect",
+        "text": "Level 4 Conjuration (Druid)\nCasting Time: Action\nRange: 60 feet\nComponents: V, S\nDuration: Concentration, up to 10 minutes\n\nYou summon a giant centipede, spider, or wasp (chosen when you cast the spell). It manifests in an unoccupied space you can see within range and uses the Giant Insect stat block. The form you choose determines certain details in its stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.\n\nThe creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don’t issue any, it takes the Dodge action and uses its movement to avoid danger.\n\nUsing a Higher-Level Spell Slot. Use the spell slot’s level for the spell’s level in the stat block.\n\nGiant Insect · stat block · p. 136\nLarge Beast, Unaligned\nAC 11 + the spell’s level\nHP 30 + 10 for each spell level above 4\nSpeed 40 ft., Climb 40 ft., Fly 40 ft. (Wasp only)\nAbility · Score / Modifier / Save\nStr 17/+3/+3 · Dex 13/+1/+1 · Con 15/+2/+2\nInt 4/−3/−3 · Wis 14/+2/+2 · Cha 3/−4/−4\nSenses Darkvision 60 ft.; Passive Perception 12\nLanguages Understands the languages you know\nCR None (XP 0; PB equals your Proficiency Bonus)\n\nTraits\n\nSpider Climb. The insect can climb difficult surfaces, including along ceilings, without needing to make an ability check.\n\nActions\n\nMultiattack. The insect makes a number of attacks equal to half this spell’s level (round down).\n\nPoison Jab. Melee Attack Roll: Bonus equals your spell attack modifier, reach 10 ft. Hit: 1d6 + 3 plus the spell’s level Piercing damage plus 1d4 Poison damage.\n\nWeb Bolt (Spider Only). Ranged Attack Roll: Bonus equals your spell attack modifier, range 60 ft. Hit: 1d10 + 3 plus the spell’s level Bludgeoning damage, and the target’s Speed is reduced to 0 until the start of the insect’s next turn.\n\nBonus Actions\n\nVenomous Spew (Centipede Only). Constitution Saving Throw: Your spell save DC, one creature the insect can see within 10 feet. Failure: The target has the Poisoned condition until the start of the insect’s next turn.\n\nSRD 5.2.1 · pp. 135–136"
+      }
+    ],
+    "page": 136
+  },
+  {
+    "id": "draconic-spirit",
+    "name": "Draconic Spirit",
+    "kind": "Large Dragon",
+    "ac": "14 + the spell’s level",
+    "hp": "50 + 10 for each spell level above 5",
+    "initiative": null,
+    "speed": "30 ft., Fly 60 ft., Swim 30 ft.",
+    "abilities": [
+      19,
+      14,
+      17,
+      10,
+      14,
+      14
+    ],
+    "details": [
+      {
+        "name": "Saving throws",
+        "text": "STR +4, DEX +2, CON +3, INT +0, WIS +2, CHA +2"
+      },
+      {
+        "name": "Resistances",
+        "text": "Acid, Cold, Fire, Lightning, Poison"
+      },
+      {
+        "name": "Immunities",
+        "text": "Charmed, Frightened, Poisoned"
+      },
+      {
+        "name": "Senses",
+        "text": "Blindsight 30 ft., Darkvision 60 ft.; Passive Perception 12"
+      },
+      {
+        "name": "Languages",
+        "text": "Draconic, understands the languages you know"
+      },
+      {
+        "name": "Alignment",
+        "text": "Neutral"
+      },
+      {
+        "name": "Challenge",
+        "text": "None (XP 0; PB equals your Proficiency Bonus)"
+      },
+      {
+        "name": "Hit points",
+        "text": "50 + 10 for each spell level above 5"
+      },
+      {
+        "name": "Armor Class",
+        "text": "14 + the spell’s level"
+      },
+      {
+        "name": "Initiative",
+        "text": "Shares the caster’s count. No separate modifier is printed."
+      }
+    ],
+    "traits": [
+      {
+        "name": "Shared Resistances",
+        "text": "When you summon the spirit, choose one of its Resistances. You have Resistance to the chosen damage type until the spell ends."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The spirit makes a number of Rend attacks equal to half the spell’s level (round down), and it uses Breath Weapon."
+      },
+      {
+        "name": "Rend",
+        "text": "Melee Attack Roll: Bonus equals your spell attack modifier, reach 10 feet. Hit: 1d6 + 4 + the spell’s level Piercing damage."
+      },
+      {
+        "name": "Breath Weapon",
+        "text": "Dexterity Saving Throw: DC equals your spell save DC, each creature in a 30-foot Cone. Failure: 2d6 damage of a type this spirit has Resistance to (your choice when you cast the spell). Success: Half damage."
+      }
+    ],
+    "spells": [
+      {
+        "name": "Summon Dragon",
+        "text": "Level 5 Conjuration (Wizard)\nCasting Time: Action\nRange: 60 feet\nComponents: V, S, M (an object with the image of a dragon engraved on it worth 500+ GP)\nDuration: Concentration, up to 1 hour\n\nYou call forth a Dragon spirit. It manifests in an unoccupied space that you can see within range and uses the Draconic Spirit stat block. The creature disappears when it drops to 0 Hit Points or when the spell ends.\n\nThe creature is an ally to you and your allies. In combat, the creature shares your Initiative count, but it takes its turn immediately after yours. It obeys your verbal commands (no action required by you). If you don’t issue any, it takes the Dodge action and uses its movement to avoid danger.\n\nUsing a Higher-Level Spell Slot. Use the spell slot’s level for the spell’s level in the stat block.\n\nDraconic Spirit · stat block · p. 166\nLarge Dragon, Neutral\nAC 14 + the spell’s level\nHP 50 + 10 for each spell level above 5\nSpeed 30 ft., Fly 60 ft., Swim 30 ft.\nAbility · Score / Modifier / Save\nStr 19/+4/+4 · Dex 14/+2/+2 · Con 17/+3/+3\nInt 10/+0/+0 · Wis 14/+2/+2 · Cha 14/+2/+2\nResistances Acid, Cold, Fire, Lightning, Poison\nImmunities Charmed, Frightened, Poisoned\nSenses Blindsight 30 ft., Darkvision 60 ft.; Passive Perception 12\nLanguages Draconic, understands the languages you know\nCR None (XP 0; PB equals your Proficiency Bonus)\n\nTraits\n\nShared Resistances. When you summon the spirit, choose one of its Resistances. You have Resistance to the chosen damage type until the spell ends.\n\nActions\n\nMultiattack. The spirit makes a number of Rend attacks equal to half the spell’s level (round down), and it uses Breath Weapon.\n\nRend. Melee Attack Roll: Bonus equals your spell attack modifier, reach 10 feet. Hit: 1d6 + 4 + the spell’s level Piercing damage.\n\nBreath Weapon. Dexterity Saving Throw: DC equals your spell save DC, each creature in a 30-foot Cone. Failure: 2d6 damage of a type this spirit has Resistance to (your choice when you cast the spell). Success: Half damage.\n\nSRD 5.2.1 · p. 166"
+      }
+    ],
+    "page": 166
+  },
+  {
+    "id": "avatar-of-death",
+    "name": "Avatar of Death",
+    "kind": "Medium Undead",
+    "ac": "20",
+    "hp": "Half the HP maximum of its summoner",
+    "initiative": 3,
+    "speed": "60 ft., Fly 60 ft. (hover)",
+    "abilities": [
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "details": [
+      {
+        "name": "Saving throws",
+        "text": "STR +3, DEX +3, CON +3, INT +3, WIS +3, CHA +3"
+      },
+      {
+        "name": "Immunities",
+        "text": "Necrotic, Poison; Charmed, Exhaustion, Frightened, Paralyzed, Petrified, Poisoned, Unconscious"
+      },
+      {
+        "name": "Senses",
+        "text": "Truesight 60 ft., Passive Perception 13"
+      },
+      {
+        "name": "Languages",
+        "text": "All languages known to its summoner"
+      },
+      {
+        "name": "Alignment",
+        "text": "Neutral evil"
+      },
+      {
+        "name": "Challenge",
+        "text": "None (XP 0; PB equals its summoner’s)"
+      },
+      {
+        "name": "Hit points",
+        "text": "Half the HP maximum of its summoner"
+      },
+      {
+        "name": "Initiative (printed)",
+        "text": "+3 (13)"
+      },
+      {
+        "name": "Skull card · p. 232",
+        "text": "The avatar appears near the card’s drawer and targets only that character. It vanishes at 0 HP or when its target dies. An ally who damages it summons another avatar."
+      },
+      {
+        "name": "Armor Class",
+        "text": "20"
+      }
+    ],
+    "traits": [
+      {
+        "name": "Incorporeal Movement",
+        "text": "The avatar can move through other creatures and objects as if they were Difficult Terrain. It takes 5 (1d10) Force damage if it ends its turn inside an object."
+      }
+    ],
+    "actions": [
+      {
+        "name": "Multiattack",
+        "text": "The avatar makes a number of Reaping Scythe attacks equal to half the summoner’s Proficiency Bonus (rounded up)."
+      },
+      {
+        "name": "Reaping Scythe",
+        "text": "Melee Attack Roll: Automatic hit, reach 5 ft. Hit: 7 (1d8 + 3) Slashing damage plus 4 (1d8) Necrotic damage."
+      }
+    ],
+    "spells": [],
+    "page": 232
+  }
+]

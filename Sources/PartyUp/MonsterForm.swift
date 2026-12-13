@@ -43,7 +43,7 @@ struct MonsterDraft: Equatable {
         cr = [1: "1/8", 2: "1/4", 4: "1/2"][monster.cr8] ?? CR.input(monster.cr8)
         hp = String(monster.hp)
         ac = String(monster.ac)
-        initiative = signed(monster.initiative)
+        initiative = monster.sharesInitiative ? "shared" : signed(monster.initiative)
         kind = monster.kind
         speed = monster.speed
         tags = monster.tags?.map {
@@ -100,19 +100,21 @@ struct MonsterDraft: Equatable {
             return n
         }
         guard !trim(name).isEmpty else { throw InputError("Give the creature a name.") }
-        let fractions = ["⅛": 1, "¼": 2, "⅜": 3, "½": 4, "⅝": 5, "¾": 6, "⅞": 7]
-        guard let eighths = fractions[trim(cr)] ?? CR.parse(cr) else {
-            throw InputError("Enter CR from 0 to 200 in eighths, such as 1/2, 1.25 or 3.")
+        guard let eighths = trim(cr).lowercased() == "none" ? CR.unrated : CR.parse(cr) else {
+            throw InputError("Enter none or a CR from 0 to 200 in eighths, such as 1/2, 1.25 or 3.")
         }
         guard abilities.count == Self.scoreNames.count else { throw InputError("Enter all six ability scores.") }
         let scores = try zip(abilities, Self.scoreNames).map { try integer($0.0, $0.1) }
+        let shared = trim(initiative).lowercased() == "shared"
+        let maximum = try integer(hp, "HP")
+        let notes = Monster.variantDetails(details.map(\.entry), hp: maximum, cr8: eighths, credit: original?.sourceCredit)
         var monster = try Monster(
             id: trim(id).isEmpty ? automaticID : trim(id), name: trim(name), kind: trim(kind),
-            cr8: eighths, ac: integer(ac, "AC"), hp: integer(hp, "HP"),
-            initiative: integer(initiative, "the initiative bonus"), speed: trim(speed), abilities: scores,
-            details: details.map(\.entry), traits: traits.map(\.entry),
+            cr8: eighths, ac: integer(ac, "AC"), hp: maximum,
+            initiative: shared ? 0 : integer(initiative, "the initiative bonus"), speed: trim(speed), abilities: scores,
+            details: notes, traits: traits.map(\.entry),
             actions: actions.map(\.entry), spells: spells.map(\.entry),
-            page: 0, tags: tagList
+            page: 0, tags: tagList, sharedInitiative: shared ? true : nil
         )
         if let original {
             monster.credits = try monster.creditsFrom(original, notice: srdNotice)
@@ -124,16 +126,17 @@ struct MonsterDraft: Equatable {
 
 struct MonsterForm: View {
     @Binding var draft: MonsterDraft
+    var editing = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 11) {
                 field("Name", $draft.name, "Creature name", font: Ink.name(19))
                 HStack(spacing: 10) {
-                    field("CR", $draft.cr, "1/2").help("Whole, decimal or fractional challenge rating")
+                    field("CR", $draft.cr, "1/2").help("A whole or fractional rating, or none for a custom-only creature")
                     field("HP", $draft.hp, "10")
                     field("AC", $draft.ac, "12")
-                    field("Initiative", $draft.initiative, "+0").help("Initiative bonus, including the sign")
+                    field("Initiative", $draft.initiative, "+0").help("Initiative bonus or shared to follow a summoner")
                 }
                 HStack(alignment: .top, spacing: 10) {
                     field("Kind", $draft.kind, "Creature", wrap: true)
@@ -150,14 +153,16 @@ struct MonsterForm: View {
                 EntrySection(title: "Traits", singular: "trait", items: $draft.traits)
                 EntrySection(title: "Spells", singular: "spell", items: $draft.spells)
                 EntrySection(title: "Details", singular: "detail", items: $draft.details)
-                DisclosureGroup {
-                    VStack(alignment: .leading, spacing: 6) {
-                        field("ID", $draft.id, draft.name.isEmpty ? "local/creature-name" : draft.automaticID)
-                        Text("Leave blank to use the name, or enter a unique ID like lantern-wood/bell-hound.")
-                            .font(Ink.info(13)).foregroundStyle(Ink.muted).fixedSize(horizontal: false, vertical: true)
-                    }.padding(.vertical, 6)
-                } label: {
-                    Text("Advanced").font(Ink.name())
+                if !editing {
+                    DisclosureGroup {
+                        VStack(alignment: .leading, spacing: 6) {
+                            field("ID", $draft.id, draft.name.isEmpty ? "local/creature-name" : draft.automaticID)
+                            Text("Leave blank to use the name, or enter a unique ID like lantern-wood/bell-hound.")
+                                .font(Ink.info(13)).foregroundStyle(Ink.muted).fixedSize(horizontal: false, vertical: true)
+                        }.padding(.vertical, 6)
+                    } label: {
+                        Text("Advanced").font(Ink.name())
+                    }
                 }
             }.padding(5)
         }

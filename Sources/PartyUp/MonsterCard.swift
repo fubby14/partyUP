@@ -6,6 +6,7 @@ struct MonsterCard: View {
     let hp: Int
     @State private var tab = 0
     @State private var showingCredits = false
+    @State private var spellIndex: Int?
     private let scores = ["STR","DEX","CON","INT","WIS","CHA"]
 
     init(monster: Monster, name: String, hp: Int, initialTab: Int = 0) {
@@ -49,18 +50,35 @@ struct MonsterCard: View {
             .onChange(of: monster.spells.isEmpty) { _, empty in if empty && tab == 1 { tab = 0 } }
             .clipShape(RoundedRectangle(cornerRadius: 6))
             .accessibilityElement(children: .contain).accessibilityLabel("Card section")
+            if tab == 1 && monster.spells.count > 1 {
+                Menu {
+                    Button("All spells") { spellIndex = nil }
+                    ForEach(monster.spells.indices, id: \.self) { i in
+                        Button(monster.spells[i].name) { spellIndex = i }
+                    }
+                } label: {
+                    if let index = spellIndex, monster.spells.indices.contains(index) {
+                        Text(monster.spells[index].name)
+                    } else {
+                        Text("All spells")
+                    }
+                }.accessibilityLabel("Choose a spell")
+            }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     switch tab {
                     case 1:
-                        entries(monster.spells)
+                        if let index = spellIndex, monster.spells.indices.contains(index) {
+                            entries([monster.spells[index]])
+                        } else { entries(monster.spells) }
                     case 2:
-                        entry("Initiative", signed(monster.initiative))
+                        entry("Initiative", monster.sharesInitiative ? "Shares the caster’s initiative" : signed(monster.initiative))
                         if let tags = monster.tags { entry("Tags", tags.joined(separator: ", ")) }
                         entries(monster.details)
                     default:
                         if monster.actions.isEmpty && monster.traits.isEmpty {
-                            Text("No actions or traits recorded.").foregroundStyle(Ink.muted)
+                            Text(monster.isPersonal ? "No actions or traits recorded." : "No actions or traits are printed for this creature. See Details.")
+                                .foregroundStyle(Ink.muted)
                         }
                         entries(monster.actions)
                         if !monster.traits.isEmpty {
@@ -72,7 +90,8 @@ struct MonsterCard: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.trailing, 8).padding(.bottom, 8).textSelection(.enabled)
-            }.id(tab)
+            }.id(tab == 1 ? (spellIndex ?? -1) + 10 : tab)
+            .onChange(of: monster.id) { _, _ in spellIndex = nil }
             if let credits = monster.credits, let first = credits.first {
                 HStack(spacing: 8) {
                     Text(first.name).font(Ink.info(12)).foregroundStyle(Ink.muted)

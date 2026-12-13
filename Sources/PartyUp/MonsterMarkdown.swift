@@ -75,9 +75,14 @@ enum MonsterMarkdown {
             throw Problem("format", "This version reads party-up/1.", locations["format"])
         }
         let cr = try required("cr")
-        guard cr.range(of: #"^[0-9]+(\.[0-9]{1,3}0*|/[248])?$"#, options: .regularExpression) != nil,
-              let cr8 = CR.parse(cr) else {
-            throw Problem("cr", "Use 0 to 200 in eighths, such as 1/2 or 1.25.", locations["cr"])
+        let cr8: Int
+        if cr == "none" { cr8 = CR.unrated }
+        // Keep the file format strict about decimal precision and notation.
+        // The shared parser checks mixed numbers, fractions and the CR limit.
+        else if cr.range(of: #"\A([0-9]+\.[0-9]{1,3}0*|[0-9 \t/⁄⅛¼⅜½⅝¾⅞]+)\z"#, options: .regularExpression) != nil,
+              let number = CR.parse(cr) { cr8 = number }
+        else {
+            throw Problem("cr", "Use none or 0 to 200 in eighths, such as 1/2 or 1.25.", locations["cr"])
         }
         var scores = Array(repeating: 10, count: 6)
         if let raw = values["abilities"] {
@@ -99,14 +104,17 @@ enum MonsterMarkdown {
             }
         }
         let body = try readBody(lines[(end + 1)...])
+        let shared = values["initiative_bonus"] == "shared"
+        let hp = try integer("hp")
+        let notes = Monster.variantDetails(body["Details"] ?? [], hp: hp, cr8: cr8, credit: body["Credits"]?.first?.name)
         let result = try Monster(
             id: required("id"), name: required("name"), kind: values["kind"] ?? "Creature",
-            cr8: cr8, ac: integer("ac"), hp: integer("hp"),
-            initiative: values["initiative_bonus"] == nil ? 0 : integer("initiative_bonus"),
+            cr8: cr8, ac: integer("ac"), hp: hp,
+            initiative: shared || values["initiative_bonus"] == nil ? 0 : integer("initiative_bonus"),
             speed: values["speed"] ?? "30 ft.", abilities: scores,
-            details: body["Details"] ?? [], traits: body["Traits"] ?? [],
+            details: notes, traits: body["Traits"] ?? [],
             actions: body["Actions"] ?? [], spells: body["Spells"] ?? [], page: 0, tags: tags,
-            credits: body["Credits"]
+            credits: body["Credits"], sharedInitiative: shared ? true : nil
         )
         do { try validate(result) }
         catch let issue as Problem {
@@ -167,7 +175,7 @@ enum MonsterMarkdown {
         try checkLabel(monster.name, field: "name")
         try checkLabel(monster.kind, field: "kind")
         try checkLabel(monster.speed, field: "speed")
-        guard (0...1600).contains(monster.cr8) else { throw Problem("cr", "Use 0 to 200 in eighths.") }
+        guard (CR.unrated...1600).contains(monster.cr8) else { throw Problem("cr", "Use none or 0 to 200 in eighths.") }
         guard (1...99999).contains(monster.hp) else { throw Problem("hp", "Use 1 to 99999.") }
         guard (0...99).contains(monster.ac) else { throw Problem("ac", "Use 0 to 99.") }
         guard (-99...99).contains(monster.initiative) else { throw Problem("initiative_bonus", "Use −99 to 99.") }
@@ -212,10 +220,11 @@ enum MonsterMarkdown {
             String(decoding: try encoder.encode(value), as: UTF8.self)
         }
         let cr = [1: "1/8", 2: "1/4", 4: "1/2"][monster.cr8] ?? CR.input(monster.cr8)
+        let initiative = monster.sharesInitiative ? "shared" : String(monster.initiative)
         var lines = try [
             "---", "format: party-up/1", "id: \(monster.id)", "name: \(quoted(monster.name))",
             "kind: \(quoted(monster.kind))", "cr: \"\(cr)\"", "hp: \(monster.hp)", "ac: \(monster.ac)",
-            "initiative_bonus: \(monster.initiative)", "speed: \(quoted(monster.speed))",
+            "initiative_bonus: \(initiative)", "speed: \(quoted(monster.speed))",
             "abilities: \(quoted(monster.abilities))"
         ]
         if let tags = monster.tags { lines.append("tags: \(try quoted(tags))") }

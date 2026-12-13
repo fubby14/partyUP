@@ -74,8 +74,8 @@ struct Home: View {
                 }
             }.padding(24).inkPanel()
             HStack(spacing: 18) {
-                option(.custom, "Create Custom Encounter", "Choose creatures and set their numbers.", "square.stack.3d.up")
-                option(.random, "Create Random Encounter", "Set a creature count and a total CR.", "dice")
+                option(.custom, "Custom Encounter", "Choose creatures and set their numbers.", "square.stack.3d.up")
+                option(.random, "Random Encounter", "Set a creature count and a total CR.", "dice")
             }
             .disabled(table.party.isEmpty)
             .opacity(table.party.isEmpty ? 0.7 : 1)
@@ -86,8 +86,15 @@ struct Home: View {
         .sheet(isPresented: $bestiary) { BestiarySheet(library: library) }
     }
 
-    func option(_ mode: Screen, _ title: String, _ subtitle: String, _ symbol: String) -> some View {
-        Button { table.begin(mode, library: library) } label: {
+    func option(_ mode: Screen, _ name: String, _ subtitle: String, _ symbol: String) -> some View {
+        let saved = table.pausedDraft(mode)
+        let title = (saved == nil ? "Create " : "Resume ") + name
+        let detail = saved.map { draft in
+            let count = draft.picked.count
+            let label = "\(count) " + (count == 1 ? "creature" : "creatures")
+            return label + (mode == .random ? " · \(draft.pins.count) kept" : " in your lineup")
+        } ?? subtitle
+        return Button { table.begin(mode, library: library) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     Image(systemName: symbol).font(.system(size: 24))
@@ -95,10 +102,10 @@ struct Home: View {
                     Image(systemName: "arrow.right").font(.title3).frame(width: 43, height: 31).pinkLabel()
                 }.foregroundStyle(Ink.text).padding(.bottom, 10)
                 Text(title).font(Ink.title(23))
-                Text(subtitle).foregroundStyle(Ink.muted).font(Ink.info(15)).fixedSize(horizontal: false, vertical: true).frame(minHeight: 36, alignment: .topLeading)
+                Text(detail).foregroundStyle(Ink.muted).font(Ink.info(15)).fixedSize(horizontal: false, vertical: true).frame(minHeight: 36, alignment: .topLeading)
             }
             .padding(24).frame(maxWidth: .infinity, alignment: .leading).inkPanel(Ink.tile).contentShape(Rectangle())
         }
-        .buttonStyle(.plain).accessibilityLabel(title)
+        .buttonStyle(InkChoice()).accessibilityLabel(title).accessibilityHint(detail)
     }
 }
