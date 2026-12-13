@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+
+# Xcode local settings
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+
+# Build products, archives and test results
+build/
+DerivedData/
+*.app
+*.dSYM
+*.dSYM.zip
+*.xcarchive
+*.xcresult
+
+# Swift Package Manager (keep Package.resolved for the app)
+.build/
+.swiftpm/
+
+# Local signing credentials
+*.p12
+*.p8
+*.provisionprofile
+*.mobileprovision
